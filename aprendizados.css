@@ -1,0 +1,404 @@
+/* ─── VARIÁVEIS ─── */
+:root {
+    --red: #ff0a2f;
+    --red-glow: rgba(255, 10, 47, 0.35);
+    --red-ultra: rgba(255, 10, 47, 0.08);
+    --bg: #060608;
+    --bg2: #0d0d10;
+    --surface: #16161c;
+    --surface2: #1e1e26;
+    --text: #f0f0f5;
+    --text-dim: #7a7a90;
+    --text-faint: #3a3a50;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ─── RESET ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ─── HEADER ─── */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--text-faint);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 80px;
+    height: 64px;
+}
+
+.header-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--red);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px var(--red-glow);
+}
+
+nav { display: flex; gap: 32px; }
+
+.nav-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-dim);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.25s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+}
+
+/* ─── PAGE HERO ─── */
+.page-hero {
+    padding: 80px 80px 60px;
+    border-bottom: 1px solid var(--text-faint);
+}
+
+.section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-label::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--red);
+    box-shadow: 0 0 8px var(--red-glow);
+}
+
+.page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 8vw, 100px);
+    line-height: 0.9;
+    margin-bottom: 24px;
+}
+
+.page-title .red {
+    color: var(--red);
+    text-shadow: 0 0 40px var(--red-glow);
+}
+
+.page-desc {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 500px;
+}
+
+/* ─── CONTENT ─── */
+.content { padding: 60px 80px 100px; }
+
+/* ─── FORM ─── */
+.form-aprendizado {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 32px;
+    background: var(--surface);
+    border: 1px solid var(--text-faint);
+    margin-bottom: 40px;
+}
+
+.form-titulo {
+    grid-column: 1 / -1;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.form-aprendizado label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* select e input ficam lado a lado na primeira linha */
+.form-aprendizado select,
+.form-aprendizado input[type="text"] {
+    background: var(--bg);
+    border: 1px solid var(--text-faint);
+    color: var(--text);
+    padding: 12px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    width: 100%;
+    transition: border-color 0.25s;
+    outline: none;
+}
+
+/* textareas ocupam linha inteira */
+.form-aprendizado textarea {
+    grid-column: 1 / -1;
+    background: var(--bg);
+    border: 1px solid var(--text-faint);
+    color: var(--text);
+    padding: 12px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    width: 100%;
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.25s;
+    outline: none;
+}
+
+/* label de textarea também ocupa linha inteira */
+.form-aprendizado label:nth-of-type(3),
+.form-aprendizado label:nth-of-type(4) {
+    grid-column: 1 / -1;
+}
+
+.form-aprendizado select:focus,
+.form-aprendizado input:focus,
+.form-aprendizado textarea:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 1px var(--red-glow);
+}
+
+.form-aprendizado select option {
+    background: var(--surface);
+}
+
+/* botão submit ocupa linha inteira */
+.form-aprendizado button[type="submit"] {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+/* ─── TOOLBAR ─── */
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.contador {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.filtro-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border: 1px solid var(--text-faint);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.filtro-btn:hover { border-color: var(--red); color: var(--red); }
+
+.filtro-btn.active {
+    border-color: var(--red);
+    color: var(--red);
+    background: var(--red-ultra);
+    box-shadow: 0 0 12px var(--red-glow);
+}
+
+/* ─── CARDS GRID ─── */
+.cards-aprendizados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+/* ─── CARD ─── */
+.aprendizado {
+    background: var(--surface);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    animation: fadeIn 0.5s var(--ease) both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.aprendizado::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(to right, var(--red), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+}
+
+.aprendizado:hover { background: var(--surface2); }
+.aprendizado:hover::before { transform: scaleX(1); }
+
+.aprendizado::after {
+    content: attr(data-index);
+    position: absolute;
+    right: 16px; bottom: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: var(--red);
+    opacity: 0.04;
+    pointer-events: none;
+    line-height: 1;
+    transition: opacity 0.3s;
+}
+
+.aprendizado:hover::after { opacity: 0.09; }
+
+.aprendizado-tema {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 10, 47, 0.4);
+    color: var(--red);
+    background: var(--red-ultra);
+    margin-bottom: 20px;
+}
+
+.aprendizado h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--text-faint);
+}
+
+.aprendizado-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--red);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.aprendizado p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.aprendizado p:last-child {
+    margin-bottom: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--text-faint);
+    color: var(--text);
+}
+
+/* ─── SEM RESULTADOS ─── */
+.sem-resultados {
+    grid-column: 1 / -1;
+    padding: 80px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid var(--text-faint);
+}
+
+/* ─── MOSTRAR / OCULTAR ─── */
+.oculto { display: none; }
+
+.toggle-btn {
+    border-color: var(--text-dim);
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+.toggle-btn:hover { border-color: var(--text); color: var(--text); }
+
+/* ─── FOOTER ─── */
+footer {
+    padding: 32px 80px;
+    border-top: 1px solid var(--text-faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-faint);
+    letter-spacing: 2px;
+}
+
+.footer-dot {
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--red-glow);
+    animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+}
+
+/* ─── RESPONSIVO ─── */
+@media (max-width: 900px) {
+    header, .page-hero, .content, footer { padding-left: 32px; padding-right: 32px; }
+    .cards-aprendizados { grid-template-columns: repeat(2, 1fr); }
+    .form-aprendizado { grid-template-columns: 1fr; }
+    .form-aprendizado select,
+    .form-aprendizado input,
+    .form-aprendizado textarea,
+    .form-aprendizado label { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+    .cards-aprendizados { grid-template-columns: 1fr; }
+    nav { gap: 16px; }
+    header { padding: 0 24px; }
+}

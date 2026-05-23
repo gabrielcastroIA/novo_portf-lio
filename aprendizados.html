@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprendizados com IA · Gabriel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Syne:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="aprendizados.css">
+</head>
+
+<body>
+    <div id="cursor">
+        <div id="cursor-dot"></div>
+        <div id="cursor-ring"></div>
+    </div>
+
+    <nav id="sidebar">
+        <a href="index.html" class="sidebar-logo">DEV</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+                Home
+            </a>
+            <a href="#formulario" class="nav-link active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                </svg>
+                Form
+            </a>
+            <a href="#lista-aprendizados" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <path d="M7 8h10M7 12h10M7 16h6" />
+                </svg>
+                Lista
+            </a>
+            <a href="projetos.html" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                </svg>
+                Projetos
+            </a>
+        </div>
+        <button id="theme-toggle" title="Alternar tema" onclick="toggleTheme()">
+            <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                style="display:none">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+        </button>
+    </nav>
+
+    <main>
+        <section id="aprendizados" class="page-hero reveal">
+            <p class="section-label">Aprendizados com IA</p>
+            <h1 class="section-title reveal">O QUE<br><span class="red">APRENDI</span></h1>
+            <p class="page-desc reveal reveal-d1">
+                Registro de dúvidas de programação que estudei com apoio da inteligência artificial generativa.
+            </p>
+        </section>
+
+        <section class="content">
+            <form id="formulario" class="form-aprendizado reveal" onsubmit="adicionarAprendizado(event)">
+                <h3 class="form-titulo">Adicionar Aprendizado</h3>
+
+                <label for="tema">Tema</label>
+                <select id="tema">
+                    <option value="">Selecione</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                    <option value="nodejs">Node.js</option>
+                    <option value="aws">AWS</option>
+                    <option value="docker">Docker</option>
+                    <option value="kubernetes">Kubernetes</option>
+                </select>
+
+                <label for="pergunta">Pergunta</label>
+                <input type="text" id="pergunta" placeholder="Digite sua dúvida de programação">
+
+                <label for="resposta">Resposta resumida</label>
+                <textarea id="resposta" placeholder="Resumo da resposta da IA"></textarea>
+
+                <label for="entendimento">O que eu entendi</label>
+                <textarea id="entendimento" placeholder="Explique com suas palavras"></textarea>
+
+                <button type="submit" class="filtro-btn magnetic">Adicionar Aprendizado</button>
+            </form>
+
+            <div class="toolbar reveal reveal-d1">
+                <p id="contador-aprendizados" class="contador"></p>
+
+                <div class="filtros">
+                    <button class="filtro-btn active magnetic" data-tema="todos" onclick="filtrarAprendizados('todos')">Todos</button>
+                    <button class="filtro-btn magnetic" data-tema="javascript" onclick="filtrarAprendizados('javascript')">JavaScript</button>
+                    <button class="filtro-btn magnetic" data-tema="python" onclick="filtrarAprendizados('python')">Python</button>
+                    <button class="filtro-btn magnetic" data-tema="java" onclick="filtrarAprendizados('java')">Java</button>
+                    <button class="filtro-btn magnetic" data-tema="nodejs" onclick="filtrarAprendizados('nodejs')">Node.js</button>
+                    <button class="filtro-btn magnetic" data-tema="aws" onclick="filtrarAprendizados('aws')">AWS</button>
+                    <button class="filtro-btn magnetic" data-tema="docker" onclick="filtrarAprendizados('docker')">Docker</button>
+                    <button class="filtro-btn magnetic" data-tema="kubernetes" onclick="filtrarAprendizados('kubernetes')">Kubernetes</button>
+                </div>
+
+                <button id="botao-aprendizados" class="filtro-btn toggle-btn magnetic" onclick="mostrarOcultarAprendizados()">Ocultar Aprendizados</button>
+            </div>
+
+            <div id="lista-aprendizados" class="cards-aprendizados"></div>
+        </section>
+    </main>
+
+    <footer>
+        <span>© 2025 Gabriel</span>
+        <div class="footer-center">
+            <div class="footer-dot"></div>
+            <span>São Paulo, BR</span>
+        </div>
+        <span>Feito com &lt;/&gt; e café</span>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="aprendizados.js"></script>
+</body>
+
+</html>
